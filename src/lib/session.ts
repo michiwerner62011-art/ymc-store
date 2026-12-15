@@ -5,13 +5,20 @@
 export const ADMIN_COOKIE = "ymc_admin";
 export const SESSION_TTL_SECONDS = 60 * 60 * 8;
 
+/** Bis zu drei Admins (z. B. du und deine zwei Kollegen), jeder mit eigenem Passwort (mind. 12 Zeichen). */
+export function adminPasswords(): string[] {
+  return [process.env.ADMIN_PASSWORD, process.env.ADMIN_PASSWORD_2, process.env.ADMIN_PASSWORD_3].filter(
+    (p): p is string => typeof p === "string" && p.length >= 12,
+  );
+}
+
 function secret(): string | null {
   const s = process.env.ADMIN_SESSION_SECRET;
   if (s && s.length >= 32) return s;
-  // Ohne eigenes Secret wird der Signaturschlüssel aus dem Admin-Passwort abgeleitet:
-  // Er ist dann genauso geheim wie das Passwort, und eine Passwortänderung meldet alle Sitzungen ab.
-  const pw = process.env.ADMIN_PASSWORD;
-  return pw && pw.length >= 12 ? `ymc-admin-session-v1:${pw}` : null;
+  // Ohne eigenes Secret wird der Signaturschlüssel aus den Admin-Passwörtern abgeleitet:
+  // genauso geheim wie die Passwörter; eine Passwortänderung meldet alle Sitzungen ab.
+  const pws = adminPasswords();
+  return pws.length ? `ymc-admin-session-v1:${pws.join("\u0000")}` : null;
 }
 
 async function hmac(data: string, key: string): Promise<string> {
@@ -33,7 +40,7 @@ function safeEqual(a: string, b: string): boolean {
 
 export async function createSessionToken(): Promise<string> {
   const s = secret();
-  if (!s) throw new Error("ADMIN_PASSWORD fehlt oder ist zu kurz");
+  if (!s) throw new Error("Kein Admin-Passwort gesetzt (ADMIN_PASSWORD, mind. 12 Zeichen)");
   const exp = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
   const payload = `admin.${exp}`;
   return `${payload}.${await hmac(payload, s)}`;
@@ -50,5 +57,5 @@ export async function verifySessionToken(token: string | undefined | null): Prom
 }
 
 export function adminConfigured(): boolean {
-  return (process.env.ADMIN_PASSWORD?.length ?? 0) >= 12 && !!secret();
+  return adminPasswords().length > 0 && !!secret();
 }

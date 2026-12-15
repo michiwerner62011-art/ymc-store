@@ -92,7 +92,7 @@ export function ShopClient({ products }: { products: Product[] }) {
               onClick={() => toggle("colors", colors, c.name)}
               className="flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-line bg-white py-1 pl-1.5 pr-3.5 text-sm font-semibold hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
             >
-              <span className="h-7 w-7 rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,0.2)]" style={{ background: c.hex }} />
+              <span className="h-7 w-7 rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28)]" style={{ background: c.hex }} />
               {c.name}
             </button>
           ))}

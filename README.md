@@ -60,7 +60,7 @@ Schema: `/ymc-<produkt-slug>-<colorway-name>` (`src/lib/urls.ts`). Neue Produkte
 
 1. Konto auf stripe.com anlegen und im Dashboard den **Testmodus** aktivieren.
 2. `sk_test_…` als `STRIPE_SECRET_KEY` eintragen.
-3. Unter Einstellungen → Zahlungsmethoden: Karte, PayPal und Klarna aktivieren (bzw. die gewünschten).
+3. Unter Einstellungen → Zahlungsmethoden: **Karte** und **PayPal** aktivieren (Apple Pay / Google Pay laufen über „Karte“).
 4. Webhook lokal testen mit der Stripe CLI:
    ```bash
    stripe listen --forward-to localhost:3000/api/stripe/webhook
@@ -74,7 +74,7 @@ Für die Produktion: Webhook im Stripe-Dashboard auf `https://deine-domain.de/ap
 
 ## Admin
 
-`/admin` → Login mit `ADMIN_PASSWORD`. Session-Cookie: HttpOnly, SameSite=Strict, signiert, 8 h gültig. Anmeldeversuche sind begrenzt, und Admin-APIs prüfen zusätzlich die Herkunft der Anfrage.
+`/admin` → Login mit einem der Admin-Passwörter. Bis zu drei Personen: `ADMIN_PASSWORD`, `ADMIN_PASSWORD_2`, `ADMIN_PASSWORD_3` (jeweils mind. 12 Zeichen, in Netlify unter Environment variables). Session-Cookie: HttpOnly, SameSite=Strict, signiert, 8 h gültig. Anmeldeversuche sind begrenzt, und Admin-APIs prüfen zusätzlich die Herkunft der Anfrage.
 
 - **Bestellungen:** Liste, Suche, Statusfilter; Status ändern (Order Received → … → Delivered, Storniert), Versanddienstleister und Sendungsnummer eintragen. Kunden sehen das sofort unter Track Your Order. Unbezahlte Bestellungen können erst nach Zahlungseingang weiterbearbeitet werden.
 - **Produkte:** Name, Slug, Preis, Beschreibung, Größen, Details, Sichtbarkeit; Colorways mit Farbe und Fotos (Upload JPG/PNG/WebP bis 8 MB, Reihenfolge, Alt-Texte); Frontprint für die 3D-Ansicht; interne Liste offener Angaben.

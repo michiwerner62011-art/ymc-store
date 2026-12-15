@@ -96,7 +96,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
                 onClick={() => setColorKey(c.key)}
                 className="flex min-h-12 items-center gap-2.5 rounded-full border-[1.5px] border-line bg-white py-1.5 pl-1.5 pr-4 font-semibold [font-stretch:106%] hover:border-ink aria-checked:border-ink aria-checked:shadow-[inset_0_0_0_1px_#000]"
               >
-                <span className="h-8 w-8 rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,0.18)]" style={{ background: c.hex }} />
+                <span className="h-8 w-8 rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28)]" style={{ background: c.hex }} />
                 {c.name}
               </button>
             ))}

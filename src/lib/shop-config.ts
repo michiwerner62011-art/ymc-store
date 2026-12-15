@@ -22,7 +22,6 @@ export const SHOP = {
   paymentMethods: [
     { id: "card", label: "Karte, Apple Pay, Google Pay", stripeTypes: ["card"] },
     { id: "paypal", label: "PayPal", stripeTypes: ["paypal"] },
-    { id: "klarna", label: "Klarna", stripeTypes: ["klarna"] },
   ],
   shippingCountries: [
     { code: "DE", name: "Deutschland" },

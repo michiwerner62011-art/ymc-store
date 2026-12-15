@@ -2,7 +2,7 @@ import "server-only";
 import crypto from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { NextResponse } from "next/server";
-import { ADMIN_COOKIE, verifySessionToken } from "./session";
+import { ADMIN_COOKIE, adminPasswords, verifySessionToken } from "./session";
 import { SHOP } from "./shop-config";
 
 /** Einfaches In-Memory-Rate-Limit (pro Prozess). Für mehrere Instanzen durch Redis o. Ä. ersetzen. */
@@ -25,11 +25,14 @@ export async function clientIp(): Promise<string> {
 }
 
 export function checkPassword(input: string): boolean {
-  const expected = process.env.ADMIN_PASSWORD ?? "";
-  if (expected.length < 12) return false;
   const a = crypto.createHash("sha256").update(input).digest();
-  const b = crypto.createHash("sha256").update(expected).digest();
-  return crypto.timingSafeEqual(a, b);
+  let ok = false;
+  // alle Passwörter prüfen (konstante Laufzeit, kein frühes Abbrechen)
+  for (const expected of adminPasswords()) {
+    const b = crypto.createHash("sha256").update(expected).digest();
+    if (crypto.timingSafeEqual(a, b)) ok = true;
+  }
+  return ok;
 }
 
 export async function isAdmin(): Promise<boolean> {

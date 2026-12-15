@@ -51,7 +51,7 @@ export function ProductCard({ product, colorway, priority = false }: { product: 
               aria-current={c.key === colorway.key ? "true" : undefined}
               className="grid h-8 w-8 place-items-center rounded-full ring-ink transition-shadow aria-[current=true]:ring-[1.5px]"
             >
-              <span className="h-5 w-5 rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,0.18)]" style={{ background: c.hex }} />
+              <span className="h-5 w-5 rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28)]" style={{ background: c.hex }} />
             </Link>
           ))}
         </div>

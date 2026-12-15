@@ -43,7 +43,7 @@ const PAGES: Record<string, Page> = {
         <ul>
           <li>Hosting und Server-Logfiles</li>
           <li>Bestellabwicklung: Name, Adresse, E-Mail, optional Telefon</li>
-          <li>Zahlungsabwicklung über Stripe (Stripe Payments Europe Ltd.), inkl. PayPal/Klarna falls aktiviert</li>
+          <li>Zahlungsabwicklung über Stripe (Stripe Payments Europe Ltd.), inkl. PayPal</li>
           <li>Weitergabe an den Versanddienstleister</li>
           <li>Lokale Speicherung des Warenkorbs im Browser (localStorage, technisch notwendig, keine Tracking-Cookies)</li>
           <li>Rechte der Betroffenen und verantwortliche Stelle</li>
