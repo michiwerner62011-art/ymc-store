@@ -1,0 +1,18 @@
+# YMC Store auf Netlify (Free-Plan erlaubt kommerzielle Nutzung)
+# Next.js wird automatisch erkannt (OpenNext-Adapter). Netlify Database wird über
+# netlify/database/migrations beim Deploy angelegt; Uploads landen in Netlify Blobs.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# www → Hauptdomain (greift, sobald youngmoneychaser.com verbunden ist)
+[[redirects]]
+  from = "https://www.youngmoneychaser.com/*"
+  to = "https://youngmoneychaser.com/:splat"
+  status = 301
+  force = true

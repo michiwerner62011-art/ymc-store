@@ -1,0 +1,12 @@
+# Caddy als Reverse-Proxy mit automatischem HTTPS (Let's Encrypt)
+# Installation: https://caddyserver.com/docs/install  –  Datei nach /etc/caddy/Caddyfile kopieren.
+
+youngmoneychaser.com {
+	encode zstd gzip
+	reverse_proxy localhost:3000
+}
+
+# www dauerhaft auf die Hauptdomain umleiten
+www.youngmoneychaser.com {
+	redir https://youngmoneychaser.com{uri} permanent
+}

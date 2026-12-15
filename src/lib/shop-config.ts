@@ -1,0 +1,50 @@
+/**
+ * Zentrale, nicht geheime Shop-Einstellungen.
+ * Alles, was hier mit TODO markiert ist, sind vorläufige Werte, die du prüfen solltest.
+ */
+export const SHOP = {
+  name: "YMC",
+  fullName: "YMC – Young Money Chaser",
+  currency: "EUR",
+  locale: "de-DE",
+  // TODO: Preisangabe prüfen. Kleinunternehmer (§ 19 UStG) schreiben stattdessen
+  // „Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“
+  taxNote: "inkl. MwSt., zzgl. Versand",
+  maxQtyPerLine: 10,
+  // TODO: Versandkosten und Laufzeiten mit deinem Versanddienstleister abstimmen.
+  shippingMethods: [
+    { id: "standard", label: "Standardversand", detail: "Lieferzeit wird ergänzt", priceCents: 490 },
+    { id: "express", label: "Expressversand", detail: "Lieferzeit wird ergänzt", priceCents: 990 },
+  ],
+  /** Ab diesem Warenwert versandkostenfrei (null = deaktiviert) */
+  freeShippingThresholdCents: null as number | null,
+  // Zahlungsarten laufen über Stripe Checkout. Jede Methode muss im Stripe-Dashboard aktiviert sein.
+  paymentMethods: [
+    { id: "card", label: "Karte, Apple Pay, Google Pay", stripeTypes: ["card"] },
+    { id: "paypal", label: "PayPal", stripeTypes: ["paypal"] },
+    { id: "klarna", label: "Klarna", stripeTypes: ["klarna"] },
+  ],
+  shippingCountries: [
+    { code: "DE", name: "Deutschland" },
+    { code: "AT", name: "Österreich" },
+    { code: "CH", name: "Schweiz" },
+  ],
+  instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://youngmoneychaser.com").replace(/\/$/, ""),
+} as const;
+
+export type ShippingMethodId = (typeof SHOP.shippingMethods)[number]["id"];
+export type PaymentMethodId = (typeof SHOP.paymentMethods)[number]["id"];
+
+export function shippingPrice(methodId: string, subtotalCents: number): number {
+  const m = SHOP.shippingMethods.find((x) => x.id === methodId) ?? SHOP.shippingMethods[0];
+  if (SHOP.freeShippingThresholdCents !== null && subtotalCents >= SHOP.freeShippingThresholdCents && m.id === "standard") {
+    return 0;
+  }
+  return m.priceCents;
+}
+
+export function formatPrice(cents: number): string {
+  return new Intl.NumberFormat(SHOP.locale, { style: "currency", currency: SHOP.currency }).format(cents / 100);
+}

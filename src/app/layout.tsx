@@ -1,0 +1,62 @@
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import "./globals.css";
+import { CartProvider } from "@/components/CartProvider";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { CartDrawer, Toasts } from "@/components/CartDrawer";
+import { SHOP } from "@/lib/shop-config";
+
+const archivo = localFont({
+  src: [
+    { path: "../fonts/archivo-latin-standard-normal.woff2", style: "normal" },
+    { path: "../fonts/archivo-latin-ext-standard-normal.woff2", style: "normal" },
+  ],
+  variable: "--font-archivo",
+  weight: "100 900",
+  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SHOP.siteUrl),
+  title: { default: "YMC – Young Money Chaser | Official Store", template: "%s | YMC – Young Money Chaser" },
+  applicationName: "YMC – Young Money Chaser",
+  alternates: { canonical: "/" },
+  description: "YMC – Young Money Chaser. Built for those who chase more. Cloud Logo Tees in Sky Blue, White und Black für 25 €.",
+  openGraph: {
+    type: "website",
+    siteName: "YMC – Young Money Chaser",
+    url: "/",
+    locale: "de_DE",
+    images: [{ url: "/images/hero-bmw-wide.jpg", width: 1152, height: 996, alt: "YMC Cloud Logo Tees vor einem schwarzen Auto" }],
+  },
+  icons: { icon: "/icon.png", apple: "/icon.png" },
+  twitter: { card: "summary_large_image", title: "YMC – Young Money Chaser", description: "Built for those who chase more." },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="de" className={archivo.variable}>
+      <body>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white">
+          Zum Inhalt springen
+        </a>
+        <CartProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <CartDrawer />
+          <Toasts />
+        </CartProvider>
+      </body>
+    </html>
+  );
+}
