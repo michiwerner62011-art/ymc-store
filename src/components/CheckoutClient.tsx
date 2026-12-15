@@ -382,7 +382,7 @@ export function CheckoutClient({ paymentMode }: { paymentMode: Mode }) {
               <button type="submit" className="btn btn-primary sm:min-w-64" disabled={submitting || paymentMode === "unavailable"} aria-busy={submitting}>
                 {submitting ? (
                   <>
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> Wird verarbeitet
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-black/30 border-t-black" /> Wird verarbeitet
                   </>
                 ) : paymentMode === "test-orders" ? (
                   `Testbestellung abschließen, ${formatPrice(total)}`
@@ -423,7 +423,7 @@ function Summary({ lines, subtotal, shipping }: { lines: ReturnType<typeof useCa
           <li key={`${l.productId}-${l.colorway}-${l.size}`} className="flex gap-3 py-3">
             <div className="relative h-[70px] w-[56px] shrink-0 overflow-hidden rounded-sm bg-overcast">
               {l.image && <Image src={l.image} alt="" fill sizes="56px" className="object-cover" />}
-              <span className="absolute -right-0 -top-0 grid h-5 min-w-5 place-items-center rounded-bl-md bg-ink px-1 text-[11px] font-bold text-white">{l.qty}</span>
+              <span className="absolute -right-0 -top-0 grid h-5 min-w-5 place-items-center rounded-bl-md bg-ink px-1 text-[11px] font-bold text-black">{l.qty}</span>
             </div>
             <div className="min-w-0 flex-1 text-sm">
               <p className="font-semibold">{l.name}</p>

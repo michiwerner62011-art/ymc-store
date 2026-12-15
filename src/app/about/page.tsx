@@ -20,7 +20,7 @@ export default function AboutPage() {
         </div>
         <div className="self-center">
           <h2 className="display-sm text-[clamp(1.8rem,4vw,2.8rem)]">Young Money Chaser</h2>
-          <div className="mt-6 max-w-[52ch] space-y-4 text-lg text-[#1d2125]">
+          <div className="mt-6 max-w-[52ch] space-y-4 text-lg text-ink/80">
             <p>
               YMC ist aus dem Umfeld entstanden, das du auf unseren Bildern siehst: Hinterhöfe, Einfahrten, graue Wintertage. Kein Studio, keine
               Kulisse.

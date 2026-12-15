@@ -9,7 +9,7 @@ export function ProductCard({ product, colorway, priority = false }: { product: 
   const [img, alt] = [colorway.images[0], colorway.images[1]];
   return (
     <article className="group flex flex-col">
-      <Link href={href} className="relative block aspect-[4/5] overflow-hidden rounded-[3px] bg-paper" aria-label={`${product.name} in ${colorway.name} ansehen`}>
+      <Link href={href} className="glow-hover relative block aspect-[4/5] overflow-hidden rounded-[3px] bg-paper" aria-label={`${product.name} in ${colorway.name} ansehen`}>
         {img && (
           <Image
             src={img.src}

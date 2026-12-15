@@ -64,7 +64,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: SP }
         </p>
       )}
       <h1 className="display text-[clamp(2.4rem,7vw,4.6rem)]">{state === "pending" ? "Zahlung wird geprüft" : "Danke für deine Bestellung."}</h1>
-      <p className="mt-5 max-w-[56ch] text-lg text-[#1d2125]">
+      <p className="mt-5 max-w-[56ch] text-lg text-ink/80">
         {state === "pending"
           ? "Deine Zahlung ist noch nicht bestätigt. Sobald sie eingegangen ist, beginnen wir mit der Bearbeitung. Den Stand siehst du jederzeit unter Track Your Order."
           : `Wir haben deine Bestellung erhalten. Die Bestätigung geht an ${order.email}.`}

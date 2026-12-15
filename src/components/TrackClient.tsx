@@ -173,7 +173,7 @@ function TrackResult({ r }: { r: Result }) {
                   {i < ORDER_STATUSES.length - 1 && <span className={`absolute left-[15px] top-8 h-[calc(100%-2rem)] w-0.5 ${i < currentIdx ? "bg-ink" : "bg-line"}`} aria-hidden />}
                   <span
                     className={`relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full ${
-                      i === currentIdx ? "bg-cobalt text-white" : done ? "bg-ink text-white" : "border-2 border-line bg-overcast"
+                      i === currentIdx ? "bg-cobalt text-black shadow-[0_0_18px_rgba(76,141,255,.6)]" : done ? "bg-ink text-black" : "border-2 border-line bg-overcast"
                     }`}
                   >
                     {done && <CheckIcon size={16} />}

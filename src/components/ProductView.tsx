@@ -80,7 +80,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
         </h1>
         <p className="mt-4 text-2xl font-semibold tabular-nums">{formatPrice(product.priceCents)}</p>
         <p className="hint">{SHOP.taxNote}</p>
-        {product.description && <p className="mt-6 max-w-[52ch] text-[#1d2125]">{product.description}</p>}
+        {product.description && <p className="mt-6 max-w-[52ch] text-ink/80">{product.description}</p>}
 
         <fieldset className="mt-8">
           <legend className="label">
@@ -181,7 +181,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
               Details
               <PlusIcon size={18} className="transition-transform group-open:rotate-45" />
             </summary>
-            <ul className="mb-4 list-disc space-y-1 pl-5 text-[#1d2125]">
+            <ul className="mb-4 list-disc space-y-1 pl-5 text-ink/80">
               {product.details.map((d) => (
                 <li key={d}>{d}</li>
               ))}
@@ -192,7 +192,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
               Versand und Rückgabe
               <PlusIcon size={18} className="transition-transform group-open:rotate-45" />
             </summary>
-            <div className="mb-4 space-y-2 text-[#1d2125]">
+            <div className="mb-4 space-y-2 text-ink/80">
               <p>
                 {SHOP.shippingMethods.map((m) => `${m.label}: ${formatPrice(m.priceCents)}`).join(". ")}.
               </p>

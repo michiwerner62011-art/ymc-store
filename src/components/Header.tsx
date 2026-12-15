@@ -121,7 +121,7 @@ export function Header() {
             >
               <BagIcon />
               {ready && count > 0 && (
-                <span className="absolute right-1 top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-cobalt px-1 text-[11px] font-bold leading-none text-white">
+                <span className="absolute right-1 top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-cobalt px-1 text-[11px] font-bold leading-none text-black">
                   {count}
                 </span>
               )}
@@ -167,12 +167,12 @@ export function Header() {
         role="dialog"
         aria-modal="true"
         aria-label="Menü"
-        className={`fixed inset-0 z-50 flex flex-col bg-ink text-white transition-[opacity,visibility] duration-300 lg:hidden ${
+        className={`fixed inset-0 z-50 flex flex-col bg-black text-ink transition-[opacity,visibility] duration-300 lg:hidden ${
           menuOpen ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
         <div className="wrap flex h-16 items-center justify-between">
-          <span className="display text-2xl">YMC</span>
+          <span className="logo-glow"><span className="display-logo text-3xl">YMC</span></span>
           <button type="button" className="-mr-2 grid h-11 w-11 place-items-center" aria-label="Menü schließen" onClick={() => setMenuOpen(false)}>
             <CloseIcon />
           </button>
@@ -192,7 +192,7 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <div className="wrap pb-10 text-sm text-white/60">Young Money Chaser</div>
+        <div className="wrap pb-10 text-sm text-ink/60">Young Money Chaser</div>
       </div>
     </>
   );

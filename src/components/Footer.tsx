@@ -38,13 +38,12 @@ export function Footer() {
   const pathname = usePathname();
   if (pathname.startsWith("/admin")) return null;
   return (
-    <footer className="mt-24 bg-ink text-white">
-      <div aria-hidden className="cloud-band -scale-y-100" />
-      <div className="wrap pb-10 pt-8">
+    <footer className="grain relative mt-28 border-t border-line bg-black text-ink">
+      <div className="wrap relative pb-10 pt-16">
         <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <p className="display text-[clamp(3rem,9vw,5.5rem)]">YMC</p>
-            <p className="mt-3 max-w-[30ch] text-white/70">Young Money Chaser. Streetwear für alle, die ihren eigenen Weg gehen.</p>
+            <p className="logo-glow"><span className="display-logo text-[clamp(3.4rem,9vw,6rem)]">YMC</span></p>
+            <p className="mt-3 max-w-[30ch] text-ink/70">Young Money Chaser. Streetwear für alle, die ihren eigenen Weg gehen.</p>
             {SHOP.instagramUrl ? (
               <a
                 href={SHOP.instagramUrl}
@@ -55,14 +54,14 @@ export function Footer() {
                 <InstagramIcon /> Instagram
               </a>
             ) : (
-              <p className="mt-6 inline-flex min-h-11 items-center gap-2 text-white/50" title="NEXT_PUBLIC_INSTAGRAM_URL in .env.local setzen">
+              <p className="mt-6 inline-flex min-h-11 items-center gap-2 text-ink/50" title="NEXT_PUBLIC_INSTAGRAM_URL in .env.local setzen">
                 <InstagramIcon /> Instagram folgt
               </p>
             )}
           </div>
           {COLS.map((c) => (
             <nav key={c.title} aria-label={c.title}>
-              <h2 className="mb-3 text-sm font-semibold text-white/50">{c.title}</h2>
+              <h2 className="mb-3 text-sm font-semibold text-ink/50">{c.title}</h2>
               <ul>
                 {c.links.map((l) => (
                   <li key={l.href}>
@@ -75,7 +74,7 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/15 pt-6 text-sm text-white/50 md:flex-row md:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-sm text-ink/50 md:flex-row md:justify-between">
           <p>© {new Date().getFullYear()} YMC – Young Money Chaser</p>
           <p>BMW ist eine Marke der BMW AG. YMC steht in keiner Verbindung zur BMW AG.</p>
         </div>

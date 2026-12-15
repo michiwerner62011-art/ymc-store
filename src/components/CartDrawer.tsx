@@ -129,8 +129,8 @@ export function Toasts() {
       {toasts.map((t) => (
         <div
           key={t.id}
-          className={`pointer-events-auto rounded-full px-5 py-3 text-sm font-semibold text-white shadow-lg [animation:toast-in_240ms_var(--ease-out-soft)] ${
-            t.tone === "error" ? "bg-danger" : "bg-ink"
+          className={`pointer-events-auto rounded-full px-5 py-3 text-sm font-semibold shadow-lg [animation:toast-in_240ms_var(--ease-out-soft)] ${
+            t.tone === "error" ? "bg-danger text-black" : "bg-ink text-black"
           }`}
         >
           {t.text}

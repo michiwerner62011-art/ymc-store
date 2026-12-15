@@ -18,6 +18,13 @@ const archivo = localFont({
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
+const sedgwick = localFont({
+  src: "../fonts/sedgwick-ave-display-latin-400-normal.woff2",
+  variable: "--font-sedgwick",
+  weight: "400",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SHOP.siteUrl),
   title: { default: "YMC – Young Money Chaser | Official Store", template: "%s | YMC – Young Money Chaser" },
@@ -29,14 +36,14 @@ export const metadata: Metadata = {
     siteName: "YMC – Young Money Chaser",
     url: "/",
     locale: "de_DE",
-    images: [{ url: "/images/hero-bmw-wide.jpg", width: 1152, height: 996, alt: "YMC Cloud Logo Tees vor einem schwarzen Auto" }],
+    images: [{ url: "/images/hero-ymc.jpg", width: 941, height: 1671, alt: "YMC Cloud Logo Tees vor einem schwarzen Auto" }],
   },
   icons: { icon: "/icon.png", apple: "/icon.png" },
   twitter: { card: "summary_large_image", title: "YMC – Young Money Chaser", description: "Built for those who chase more." },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -44,9 +51,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={archivo.variable}>
+    <html lang="de" className={`${archivo.variable} ${sedgwick.variable}`}>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-cobalt focus:px-5 focus:py-3 focus:text-white">
           Zum Inhalt springen
         </a>
         <CartProvider>

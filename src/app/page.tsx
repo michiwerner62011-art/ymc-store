@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { listProducts } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
+import { Sparkle } from "@/components/Sparkle";
 
 export const dynamic = "force-dynamic";
 
@@ -11,63 +12,65 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* HERO – Logo steigt aus den Wolken, daneben das BMW-Shooting, unten ein Wolkenband als Übergang */}
+      {/* HERO – Mobil: Bild randlos, Text darüber. Desktop: Text links, Bild rechts, dahinter dasselbe Bild unscharf als Stimmung */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden">
-        <div className="wrap grid lg:min-h-[calc(100svh-72px)] lg:grid-cols-12 lg:gap-8">
-          <div className="relative z-10 flex flex-col items-center pt-4 text-center lg:col-span-6 lg:items-start lg:justify-center lg:pb-28 lg:pt-6 lg:text-left">
-            {/* Logo mit Wolken – Wolken liegen HINTER dem Schriftzug und verdecken ihn nie */}
-            <div className="relative w-[78vw] max-w-[440px] lg:w-[min(36vw,480px)] lg:max-w-none">
-              <Image src="/images/cloud-b.webp" alt="" width={1000} height={560} aria-hidden className="cloud cloud-drift -left-[18%] top-[2%] w-[78%] opacity-90" priority />
-              <Image src="/images/cloud-c.webp" alt="" width={760} height={420} aria-hidden className="cloud cloud-drift-rev -right-[16%] top-[30%] w-[62%] opacity-80" />
-              <div className="logo-in relative">
-                <Image
-                  src="/images/ymc-print.png"
-                  alt="YMC – Young Money Chaser Logo"
-                  width={739}
-                  height={425}
-                  priority
-                  className="logo-float relative w-full drop-shadow-[0_18px_28px_rgba(31,95,224,0.18)]"
-                />
-              </div>
-            </div>
+        <Image src="/images/hero-ymc.jpg" alt="" fill priority sizes="100vw" aria-hidden className="hidden scale-110 object-cover opacity-30 blur-2xl lg:block" />
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-black via-black/80 to-black/40 lg:block" />
 
-            <h1 id="hero-title" className="display mt-6 text-[12.6vw] lg:mt-10 lg:text-[clamp(3.4rem,5.6vw,6.6rem)]">
-              {["YOUNG", "MONEY", "CHASER."].map((w, i) => (
-                <span key={w} className="block overflow-hidden pb-[0.04em]">
-                  <span className="rise" style={{ animationDelay: `${380 + i * 110}ms` }}>
+        <div className="relative lg:mx-auto lg:grid lg:min-h-[calc(100svh-72px)] lg:max-w-[1440px] lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-10">
+          <div className="relative aspect-[941/1671] max-h-[88svh] w-full lg:order-2 lg:col-span-5 lg:col-start-8 lg:aspect-auto lg:h-[min(calc(100svh-120px),900px)] lg:max-h-none">
+            <Image
+              src="/images/hero-ymc.jpg"
+              alt="Zwei Models mit YMC Tees vor einem schwarzen BMW und einer beleuchteten Villa, am Himmel das YMC-Logo in Wolken"
+              fill
+              priority
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover object-top lg:rounded-[4px] lg:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_30px_120px_-20px_rgba(76,141,255,0.45)]"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/70 to-transparent lg:hidden" />
+          </div>
+
+          <div className="relative z-10 -mt-[34vw] px-5 pb-4 text-center sm:-mt-64 lg:order-1 lg:col-span-7 lg:mt-0 lg:px-0 lg:pb-0 lg:text-left">
+            <Sparkle className="absolute left-[12%] top-0 lg:left-auto lg:right-[18%] lg:top-[-2rem]" size={22} />
+            <Sparkle className="absolute right-[14%] top-[38%] lg:right-[6%]" size={14} delay={900} />
+            <h1 id="hero-title" className="display logo-glow text-[17vw] lg:text-[clamp(4.5rem,8.2vw,9rem)]">
+              {["Young", "Money", "Chaser."].map((w, i) => (
+                <span key={w} className="block overflow-hidden px-[0.06em] pb-[0.06em]">
+                  <span className="rise display-logo" style={{ animationDelay: `${150 + i * 110}ms` }}>
                     {w}
                   </span>
                 </span>
               ))}
             </h1>
-            <p className="mt-4 text-lg font-semibold [font-stretch:110%] lg:mt-5 lg:text-xl">Built for those who chase more.</p>
-            <Link href="/shop" className="btn btn-primary mt-6 w-full max-w-sm px-10 sm:w-auto lg:mt-8">
+            <p className="mt-4 text-lg font-semibold text-ink/85 [font-stretch:110%] lg:mt-6 lg:text-xl">Built for those who chase more.</p>
+            <Link href="/shop" className="btn btn-primary mt-7 w-full max-w-sm px-10 sm:w-auto">
               Shop now
             </Link>
           </div>
-
-          <div className="relative -mx-5 mt-10 aspect-[880/996] md:-mx-10 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:mx-0 lg:-mr-10 lg:mt-0 lg:aspect-auto">
-            <Image
-              src="/images/hero-bmw-tall.jpg"
-              alt="Zwei Models mit YMC Tees in Sky Blue und Black vor einem schwarzen BMW, auf der Motorhaube liegt das White Tee"
-              fill
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-[50%_40%]"
-            />
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white to-transparent" />
-          </div>
         </div>
-        {/* Wolkenband: weicher Übergang vom Foto in den nächsten Abschnitt */}
-        <div aria-hidden className="cloud-band relative z-10 -mt-28 md:-mt-40" />
       </section>
 
+      {/* Laufband */}
+      <div className="relative mt-10 overflow-hidden border-y border-line bg-paper py-3 lg:mt-0" aria-hidden>
+        <div className="marquee-track flex w-max gap-10 whitespace-nowrap font-[family-name:var(--font-graffiti)] text-2xl text-sky">
+          {Array.from({ length: 2 }).map((_, k) => (
+            <div key={k} className="flex items-center gap-10">
+              {["Young Money Chaser", "Built for those who chase more", "Cloud Logo Tee", "25 €", "Sky Blue · White · Black"].map((t) => (
+                <span key={t + k} className="flex items-center gap-10">
+                  {t} <Sparkle size={14} />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* PRODUKTE */}
-      <section aria-labelledby="featured-title" className="wrap pt-6 md:pt-10">
+      <section aria-labelledby="featured-title" className="wrap pt-16 md:pt-24">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
           <div>
-            <h2 id="featured-title" className="display text-[clamp(2.2rem,6vw,4rem)]">
-              Cloud Logo Tee
+            <h2 id="featured-title" className="display flex items-center gap-3 text-[clamp(2.4rem,6vw,4.4rem)]">
+              Cloud Logo Tee <Sparkle size={20} />
             </h2>
             <p className="mt-3 text-slate">Ein Print, drei Colorways. Vorne das Wolken-Graffiti, hinten clean.</p>
           </div>
@@ -83,41 +86,34 @@ export default async function HomePage() {
       </section>
 
       {/* MARKE */}
-      <div aria-hidden className="cloud-band relative z-10 mt-16 -scale-y-100 bg-ink md:mt-20" />
-      <section aria-labelledby="brand-title" className="relative -mt-px bg-ink text-white">
-        <div className="wrap grid items-center gap-10 py-10 md:grid-cols-2 md:gap-16 md:py-12">
+      {/* MARKE */}
+      <section aria-labelledby="brand-title" className="grain relative mt-24 overflow-hidden border-y border-line bg-paper md:mt-32">
+        <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-cobalt/20 blur-[120px]" />
+        <div className="wrap relative grid items-center gap-10 py-16 md:grid-cols-2 md:gap-16 md:py-24">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] md:order-2">
-            <Image
-              src="/images/night-duo.jpg"
-              alt="Zwei Personen halten nachts YMC Tees in White und Sky Blue vor einer alten Hauswand"
-              fill
-              sizes="(min-width: 768px) 45vw, 92vw"
-              className="object-cover"
-            />
+            <Image src="/images/night-duo.jpg" alt="Zwei Personen halten nachts YMC Tees in White und Sky Blue vor einer alten Hauswand" fill sizes="(min-width: 768px) 45vw, 92vw" className="object-cover" />
           </div>
-          <div className="relative">
-            <h2 id="brand-title" className="display relative text-[clamp(2.6rem,7vw,5.2rem)]">
+          <div>
+            <h2 id="brand-title" className="display text-[clamp(2.8rem,7vw,5.4rem)]">
               Wer jagt, wartet nicht.
             </h2>
-            <div className="mt-8 max-w-[46ch] space-y-4 text-lg text-white/80">
+            <div className="mt-8 max-w-[46ch] space-y-4 text-lg text-ink/75">
               <p>
-                YMC steht für eine Generation, die früh anfängt. Die sich ihre Ziele selbst setzt und jeden Tag daran arbeitet,
-                statt zu hoffen, dass sie von allein kommen.
+                YMC steht für eine Generation, die früh anfängt. Die sich ihre Ziele selbst setzt und jeden Tag daran arbeitet, statt zu hoffen,
+                dass sie von allein kommen.
               </p>
               <p>Young Money Chaser heißt nicht, dem Geld hinterherzulaufen. Es heißt, dem eigenen Anspruch hinterher zu sein.</p>
             </div>
-            <Link href="/about" className="btn btn-light mt-10">
+            <Link href="/about" className="btn btn-secondary mt-10">
               Mehr über YMC
             </Link>
           </div>
         </div>
       </section>
 
-      <div aria-hidden className="cloud-band -mt-px bg-ink" />
-
       {/* LOOKBOOK */}
-      <section aria-labelledby="lookbook-title" className="wrap pt-10 md:pt-14">
-        <h2 id="lookbook-title" className="display-sm mb-8 text-[clamp(1.6rem,3.4vw,2.4rem)]">
+      <section aria-labelledby="lookbook-title" className="wrap pt-20 md:pt-28">
+        <h2 id="lookbook-title" className="display mb-8 text-[clamp(2rem,4.4vw,3.2rem)]">
           Gesehen in Sky Blue
         </h2>
         <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">

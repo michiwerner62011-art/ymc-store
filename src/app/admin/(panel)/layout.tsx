@@ -14,7 +14,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const webhook = !!process.env.STRIPE_WEBHOOK_SECRET;
   return (
     <div className="min-h-svh bg-overcast">
-      <header className="bg-ink text-white">
+      <header className="border-b border-line bg-black text-ink">
         <div className="wrap flex min-h-14 flex-wrap items-center gap-x-6 gap-y-2 py-2">
           <Link href="/admin" className="display text-xl">
             YMC Admin

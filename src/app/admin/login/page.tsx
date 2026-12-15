@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Admin Login", robots: { index: false
 
 export default function LoginPage() {
   return (
-    <div className="grid min-h-svh place-items-center bg-ink px-5">
+    <div className="grid min-h-svh place-items-center bg-black px-5">
       <div className="w-full max-w-sm rounded-md bg-paper p-8">
         <p className="display text-4xl">YMC</p>
         <h1 className="mb-6 mt-1 text-slate">Admin</h1>

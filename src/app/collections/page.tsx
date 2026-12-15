@@ -23,11 +23,11 @@ export default async function CollectionsPage() {
         <div className="relative h-[62svh] min-h-[420px] overflow-hidden md:h-[78svh]">
           <Image src="/images/hood-both.jpg" alt="Sky Blue und White Tee auf der Motorhaube eines schwarzen BMW" fill priority sizes="100vw" className="object-cover object-[50%_40%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-          <div className="wrap absolute inset-x-0 bottom-0 pb-10 text-white">
+          <div className="wrap absolute inset-x-0 bottom-0 pb-10 text-ink">
             <h2 id="cloud-title" className="display text-[clamp(2.6rem,8vw,6rem)]">
               Cloud
             </h2>
-            <p className="mt-3 max-w-[40ch] text-lg text-white/85">Das YMC-Logo als Wolken-Graffiti. In Sky Blue, White und Black.</p>
+            <p className="mt-3 max-w-[40ch] text-lg text-ink/85">Das YMC-Logo als Wolken-Graffiti. In Sky Blue, White und Black.</p>
           </div>
         </div>
 
