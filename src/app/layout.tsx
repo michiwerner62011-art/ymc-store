@@ -1,3 +1,4 @@
+import { legalComplete } from "@/lib/legal";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -26,6 +27,8 @@ const sedgwick = localFont({
 });
 
 export const metadata: Metadata = {
+  // Solange Impressum-Angaben fehlen, soll Google die Seite nicht anzeigen.
+  robots: legalComplete() ? undefined : { index: false, follow: true },
   metadataBase: new URL(SHOP.siteUrl),
   title: { default: "YMC – Young Money Chaser | Official Store", template: "%s | YMC – Young Money Chaser" },
   applicationName: "YMC – Young Money Chaser",
