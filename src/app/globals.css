@@ -78,6 +78,21 @@
     line-height: 0.92;
   }
   /* Leuchten auf dem Eltern-Element, nicht auf dem Verlaufstext selbst (sonst entstehen Kästen) */
+  .soon-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    border-radius: 999px;
+    border: 1px solid rgba(156, 200, 238, 0.45);
+    background: rgba(6, 18, 38, 0.82);
+    padding: 0.35em 0.9em;
+    font-family: var(--font-graffiti);
+    font-size: 1.05rem;
+    line-height: 1.1;
+    color: #9cc8ee;
+    box-shadow: 0 0 24px -6px rgba(76, 141, 255, 0.6);
+    backdrop-filter: blur(6px);
+  }
   .logo-glow {
     filter: drop-shadow(0 0 18px rgba(76, 141, 255, 0.35)) drop-shadow(0 4px 0 #061226);
   }

@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Colorway, Product } from "@/lib/types";
-import { formatPrice } from "@/lib/shop-config";
+import { formatPrice, isComingSoon } from "@/lib/shop-config";
 import { productPath } from "@/lib/urls";
 
 export function ProductCard({ product, colorway, priority = false }: { product: Product; colorway: Colorway; priority?: boolean }) {
   const href = productPath(product.slug, colorway.name);
   const [img, alt] = [colorway.images[0], colorway.images[1]];
+  const soon = isComingSoon(colorway.key);
   return (
     <article className="group flex flex-col">
       <Link href={href} className="glow-hover relative block aspect-[4/5] overflow-hidden rounded-[3px] bg-paper" aria-label={`${product.name} in ${colorway.name} ansehen`}>
@@ -29,6 +30,7 @@ export function ProductCard({ product, colorway, priority = false }: { product: 
             className="hidden object-cover opacity-0 transition-opacity duration-500 [@media(hover:hover)]:block group-hover:opacity-100"
           />
         )}
+        {soon && <span className="soon-badge absolute left-3 top-3 z-10">Coming soon</span>}
       </Link>
       <div className="flex flex-1 flex-col pt-4">
         <div className="flex items-baseline justify-between gap-3">
@@ -39,7 +41,10 @@ export function ProductCard({ product, colorway, priority = false }: { product: 
           </h3>
           <p className="shrink-0 font-semibold tabular-nums">{formatPrice(product.priceCents)}</p>
         </div>
-        <p className="text-sm text-slate">{colorway.name}</p>
+        <p className="text-sm text-slate">
+          {colorway.name}
+          {soon && <span className="font-semibold text-sky"> · Coming soon</span>}
+        </p>
 
         <div className="mt-3 flex items-center gap-2" aria-label="Verfügbare Colorways">
           {product.colorways.map((c) => (
@@ -60,7 +65,7 @@ export function ProductCard({ product, colorway, priority = false }: { product: 
           {product.sizes.join("  ")}
         </p>
         <Link href={href} className="btn btn-secondary mt-4 min-h-11 w-full">
-          Zum Produkt
+          {soon ? "Ansehen – Coming soon" : "Zum Produkt"}
         </Link>
       </div>
     </article>

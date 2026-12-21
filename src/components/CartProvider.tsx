@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { CartLine } from "@/lib/types";
-import { SHOP } from "@/lib/shop-config";
+import { isComingSoon, SHOP } from "@/lib/shop-config";
 
 const STORAGE_KEY = "ymc_cart_v1";
 
@@ -39,7 +39,8 @@ function sanitize(raw: unknown): CartLine[] {
         typeof l.colorway === "string" &&
         typeof l.size === "string" &&
         typeof l.qty === "number" &&
-        typeof l.unitPriceCents === "number",
+        typeof l.unitPriceCents === "number" &&
+        !isComingSoon(l.colorway),
     )
     .map((l) => ({ ...l, qty: Math.min(Math.max(1, Math.round(l.qty)), SHOP.maxQtyPerLine) }));
 }
@@ -84,6 +85,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const add = useCallback((line: CartLine) => {
+    if (isComingSoon(line.colorway)) return;
     const key = lineKey(line);
     setLines((prev) => {
       const i = prev.findIndex((l) => lineKey(l) === key);

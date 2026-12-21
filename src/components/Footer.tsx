@@ -27,7 +27,7 @@ const COLS = [
     title: "Rechtliches",
     links: [
       { href: "/info/impressum", label: "Impressum" },
-      { href: "/info/datenschutz", label: "Privacy Policy" },
+      { href: "/info/datenschutz", label: "Datenschutz" },
       { href: "/info/agb", label: "Terms & Conditions" },
       { href: "/info/widerruf", label: "Widerrufsbelehrung" },
     ],

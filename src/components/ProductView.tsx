@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/types";
-import { SHOP, formatPrice } from "@/lib/shop-config";
+import { SHOP, formatPrice, isComingSoon } from "@/lib/shop-config";
 import { productPath } from "@/lib/urls";
 import { useCart } from "./CartProvider";
 import { MinusIcon, PlusIcon } from "./Icons";
@@ -21,6 +21,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
   const sizeGroupRef = useRef<HTMLDivElement>(null);
 
   const cw = product.colorways.find((c) => c.key === colorKey) ?? product.colorways[0];
+  const soon = isComingSoon(cw.key);
 
   // Jede Colorway hat ihre eigene URL (StockX-Schema) – beim Wechsel ohne Neuladen aktualisieren
   const first = useRef(true);
@@ -34,6 +35,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
   }, [cw.name, product.name, product.slug]);
 
   const validate = () => {
+    if (soon) return false;
     if (!size) {
       setSizeError(true);
       sizeGroupRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
@@ -78,6 +80,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
         <h1 className="display mt-1 text-[clamp(2.2rem,5vw,3.6rem)]">
           {product.name} <span className="block text-[0.55em] text-slate">{cw.name}</span>
         </h1>
+        {soon && <p className="soon-badge mt-4">Coming soon</p>}
         <p className="mt-4 text-2xl font-semibold tabular-nums">{formatPrice(product.priceCents)}</p>
         <p className="hint">{SHOP.taxNote}</p>
         {product.description && <p className="mt-6 max-w-[52ch] text-ink/80">{product.description}</p>}
@@ -98,6 +101,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
               >
                 <span className="h-8 w-8 rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28)]" style={{ background: c.hex }} />
                 {c.name}
+                {isComingSoon(c.key) && <span className="text-xs font-semibold text-sky">Soon</span>}
               </button>
             ))}
           </div>
@@ -166,14 +170,23 @@ export function ProductView({ product, initialColor }: { product: Product; initi
           </div>
         </div>
 
-        <div className="mt-8 grid gap-2.5 sm:grid-cols-2">
-          <button type="button" className="btn btn-primary w-full" onClick={onAdd}>
-            Add to Cart
-          </button>
-          <button type="button" className="btn btn-secondary w-full" onClick={onBuyNow}>
-            Buy Now
-          </button>
-        </div>
+        {soon ? (
+          <div className="mt-8">
+            <button type="button" className="btn btn-primary w-full" disabled aria-disabled="true">
+              Coming soon
+            </button>
+            <p className="hint mt-2">{cw.name} gibt es noch nicht zu kaufen. White und Black sind schon verfügbar.</p>
+          </div>
+        ) : (
+          <div className="mt-8 grid gap-2.5 sm:grid-cols-2">
+            <button type="button" className="btn btn-primary w-full" onClick={onAdd}>
+              Add to Cart
+            </button>
+            <button type="button" className="btn btn-secondary w-full" onClick={onBuyNow}>
+              Buy Now
+            </button>
+          </div>
+        )}
 
         <div className="mt-10 divide-y divide-line border-y border-line">
           <details className="group py-1" open>

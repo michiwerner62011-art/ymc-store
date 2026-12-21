@@ -3,22 +3,25 @@ import Link from "next/link";
 import { listProducts } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { Sparkle } from "@/components/Sparkle";
+import { Countdown } from "@/components/Countdown";
+import { availableFirst } from "@/lib/shop-config";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const products = await listProducts();
-  const cards = products.flatMap((p) => p.colorways.map((c) => ({ p, c })));
+  const cards = availableFirst(products.flatMap((p) => p.colorways.map((c) => ({ p, c }))));
 
   return (
     <>
+      <Countdown />
       {/* HERO – Mobil: Bild randlos, Text darüber. Desktop: Text links, Bild rechts, dahinter dasselbe Bild unscharf als Stimmung */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden">
         <Image src="/images/hero-ymc.jpg" alt="" fill priority sizes="100vw" aria-hidden className="hidden scale-110 object-cover opacity-30 blur-2xl lg:block" />
         <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-black via-black/80 to-black/40 lg:block" />
 
-        <div className="relative lg:mx-auto lg:grid lg:min-h-[calc(100svh-72px)] lg:max-w-[1440px] lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-10">
-          <div className="relative aspect-[941/1671] max-h-[88svh] w-full lg:order-2 lg:col-span-5 lg:col-start-8 lg:aspect-auto lg:h-[min(calc(100svh-120px),900px)] lg:max-h-none">
+        <div className="relative lg:mx-auto lg:grid lg:min-h-[calc(100svh-200px)] lg:max-w-[1440px] lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-10">
+          <div className="relative aspect-[941/1671] max-h-[88svh] w-full lg:order-2 lg:col-span-5 lg:col-start-8 lg:aspect-auto lg:h-[min(calc(100svh-240px),900px)] lg:max-h-none">
             <Image
               src="/images/hero-ymc.jpg"
               alt="Zwei Models mit YMC Tees vor einem schwarzen BMW und einer beleuchteten Villa, am Himmel das YMC-Logo in Wolken"
@@ -55,7 +58,7 @@ export default async function HomePage() {
         <div className="marquee-track flex w-max gap-10 whitespace-nowrap font-[family-name:var(--font-graffiti)] text-2xl text-sky">
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex items-center gap-10">
-              {["Young Money Chaser", "Built for those who chase more", "Cloud Logo Tee", "25 €", "Sky Blue · White · Black"].map((t) => (
+              {["Young Money Chaser", "Built for those who chase more", "Cloud Logo Tee", "25 €", "White · Black", "Sky Blue – Coming soon"].map((t) => (
                 <span key={t + k} className="flex items-center gap-10">
                   {t} <Sparkle size={14} />
                 </span>
@@ -72,7 +75,7 @@ export default async function HomePage() {
             <h2 id="featured-title" className="display flex items-center gap-3 text-[clamp(2.4rem,6vw,4.4rem)]">
               Cloud Logo Tee <Sparkle size={20} />
             </h2>
-            <p className="mt-3 text-slate">Ein Print, drei Colorways. Vorne das Wolken-Graffiti, hinten clean.</p>
+            <p className="mt-3 text-slate">Ein Print, drei Colorways. White und Black jetzt, Sky Blue kommt bald.</p>
           </div>
           <Link href="/shop" className="link font-semibold">
             Alle Produkte

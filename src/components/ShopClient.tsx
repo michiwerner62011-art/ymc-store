@@ -4,6 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type { Product } from "@/lib/types";
 import { ProductCard } from "./ProductCard";
+import { availableFirst } from "@/lib/shop-config";
 import { CloseIcon } from "./Icons";
 
 const SORTS = [
@@ -57,7 +58,7 @@ export function ShopClient({ products }: { products: Product[] }) {
 
   const results = useMemo(() => {
     const needle = q.toLowerCase();
-    let cards = products.flatMap((p) => p.colorways.map((c) => ({ p, c })));
+    let cards = availableFirst(products.flatMap((p) => p.colorways.map((c) => ({ p, c }))));
     if (colors.length) cards = cards.filter(({ c }) => colors.includes(c.name));
     if (sizes.length) cards = cards.filter(({ p }) => sizes.some((s) => p.sizes.includes(s)));
     if (needle)

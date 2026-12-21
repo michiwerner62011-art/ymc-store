@@ -4,7 +4,7 @@ import Link from "next/link";
 import { listProducts, resolveProductPath } from "@/lib/products";
 import { ProductView } from "@/components/ProductView";
 import { ProductCard } from "@/components/ProductCard";
-import { SHOP, formatPrice } from "@/lib/shop-config";
+import { SHOP, availableFirst, formatPrice, isComingSoon } from "@/lib/shop-config";
 import { productPath } from "@/lib/urls";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +31,7 @@ export default async function ProductPage({ params }: Props) {
   if (!r) notFound();
   const { product, colorKey } = r;
   const cw = product.colorways.find((c) => c.key === colorKey)!;
-  const others = (await listProducts()).flatMap((p) => p.colorways.map((c) => ({ p, c }))).filter((x) => !(x.p.id === product.id && x.c.key === colorKey));
+  const others = availableFirst((await listProducts()).flatMap((p) => p.colorways.map((c) => ({ p, c }))).filter((x) => !(x.p.id === product.id && x.c.key === colorKey)));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -47,7 +47,7 @@ export default async function ProductPage({ params }: Props) {
       lowPrice: (product.priceCents / 100).toFixed(2),
       highPrice: (product.priceCents / 100).toFixed(2),
       offerCount: product.sizes.length,
-      availability: "https://schema.org/InStock",
+      availability: isComingSoon(cw.key) ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
       url: `${SHOP.siteUrl}${productPath(product.slug, cw.name)}`,
     },
   };

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { checkoutSchema } from "@/lib/checkout-schema";
 import { getProductById } from "@/lib/products";
 import { createOrder, setStripeSession } from "@/lib/orders";
-import { SHOP, shippingPrice } from "@/lib/shop-config";
+import { SHOP, isComingSoon, shippingPrice } from "@/lib/shop-config";
 import { getStripe, stripeConfigured, testOrdersAllowed } from "@/lib/stripe";
 import { clientIp, rateLimit } from "@/lib/server-utils";
 import type { OrderItem } from "@/lib/types";
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
   for (const line of input.items) {
     const p = await getProductById(line.productId);
     const cw = p?.colorways.find((c) => c.key === line.colorway && c.active);
-    if (!p || !p.active || !cw || !p.sizes.includes(line.size)) {
+    if (!p || !p.active || !cw || isComingSoon(cw.key) || !p.sizes.includes(line.size)) {
       return NextResponse.json(
         { error: "Ein Artikel in deinem Warenkorb ist nicht mehr verfügbar. Bitte entferne ihn und versuche es erneut.", code: "invalid_item" },
         { status: 409 },
