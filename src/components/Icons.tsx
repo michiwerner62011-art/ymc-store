@@ -75,3 +75,10 @@ export const TrashIcon = ({ className, size }: P) => (
     <path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" />
   </svg>
 );
+
+export const TikTokIcon = ({ className, size }: P) => (
+  <svg {...base(size)} className={className}>
+    <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" />
+    <path d="M14 3c.4 2.6 2.2 4.4 5 4.7" />
+  </svg>
+);

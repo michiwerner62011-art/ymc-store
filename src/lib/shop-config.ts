@@ -28,7 +28,8 @@ export const SHOP = {
     { code: "AT", name: "Österreich" },
     { code: "CH", name: "Schweiz" },
   ],
-  instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
+  instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/ymc341clothing/",
+  tiktokUrl: process.env.NEXT_PUBLIC_TIKTOK_URL || "https://www.tiktok.com/@ymcclothing",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   /** Colorways, die angezeigt, aber noch nicht verkauft werden (Schlüssel aus dem Admin, z. B. "sky"). */
   comingSoonColorways: ["sky"] as string[],

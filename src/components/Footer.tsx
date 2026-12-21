@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SHOP } from "@/lib/shop-config";
-import { InstagramIcon } from "./Icons";
+import { InstagramIcon, TikTokIcon } from "./Icons";
 
 const COLS = [
   {
@@ -44,20 +44,20 @@ export function Footer() {
           <div>
             <p className="logo-glow"><span className="display-logo text-[clamp(3.4rem,9vw,6rem)]">YMC</span></p>
             <p className="mt-3 max-w-[30ch] text-ink/70">Young Money Chaser. Streetwear für alle, die ihren eigenen Weg gehen.</p>
-            {SHOP.instagramUrl ? (
-              <a
-                href={SHOP.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold hover:text-sky"
-              >
-                <InstagramIcon /> Instagram
-              </a>
-            ) : (
-              <p className="mt-6 inline-flex min-h-11 items-center gap-2 text-ink/50" title="NEXT_PUBLIC_INSTAGRAM_URL in .env.local setzen">
-                <InstagramIcon /> Instagram folgt
-              </p>
-            )}
+            <ul className="mt-6 flex flex-wrap gap-x-6" aria-label="Social Media">
+              {[
+                { href: SHOP.instagramUrl, label: "Instagram", Icon: InstagramIcon },
+                { href: SHOP.tiktokUrl, label: "TikTok", Icon: TikTokIcon },
+              ]
+                .filter((x) => x.href)
+                .map(({ href, label, Icon }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-sky">
+                      <Icon /> {label}
+                    </a>
+                  </li>
+                ))}
+            </ul>
           </div>
           {COLS.map((c) => (
             <nav key={c.title} aria-label={c.title}>
