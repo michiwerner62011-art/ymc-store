@@ -3,7 +3,7 @@
 # netlify/database/migrations beim Deploy angelegt; Uploads landen in Netlify Blobs.
 
 [build]
-  command = "npm run build"
+  command = "node scripts/prepare-photos.mjs && npm run build"
   publish = ".next"
 
 [build.environment]

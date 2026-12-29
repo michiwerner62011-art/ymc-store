@@ -89,12 +89,11 @@ export default async function HomePage() {
       </section>
 
       {/* MARKE */}
-      {/* MARKE */}
       <section aria-labelledby="brand-title" className="grain relative mt-24 overflow-hidden border-y border-line bg-paper md:mt-32">
         <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-cobalt/20 blur-[120px]" />
         <div className="wrap relative grid items-center gap-10 py-16 md:grid-cols-2 md:gap-16 md:py-24">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] md:order-2">
-            <Image src="/images/night-duo.jpg" alt="Zwei Personen halten nachts YMC Tees in White und Sky Blue vor einer alten Hauswand" fill sizes="(min-width: 768px) 45vw, 92vw" className="object-cover" />
+            <Image src="/images/night-sky.jpg" alt="Das Sky Blue Tee wird nachts vor einer Hauswand hochgehalten" fill sizes="(min-width: 768px) 45vw, 92vw" className="object-cover" />
           </div>
           <div>
             <h2 id="brand-title" className="display text-[clamp(2.8rem,7vw,5.4rem)]">
@@ -117,13 +116,13 @@ export default async function HomePage() {
       {/* LOOKBOOK */}
       <section aria-labelledby="lookbook-title" className="wrap pt-20 md:pt-28">
         <h2 id="lookbook-title" className="display mb-8 text-[clamp(2rem,4.4vw,3.2rem)]">
-          Gesehen in Sky Blue
+          Sky Blue & White
         </h2>
         <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
           {[
-            { src: "/images/model-sky-gate.jpg", alt: "Model im Sky Blue Tee vor einem Eisentor, Herbstlaub auf dem Boden" },
+            { src: "/images/flat-sky.jpg", alt: "Nahaufnahme des Sky Blue Tees auf einer schwarzen Motorhaube" },
             { src: "/images/hood-both.jpg", alt: "Sky Blue und White Tee auf der Motorhaube eines schwarzen BMW" },
-            { src: "/images/model-sky-fence.jpg", alt: "Model im Sky Blue Tee vor einem Wellblechzaun" },
+            { src: "/images/flat-white.jpg", alt: "Nahaufnahme des weißen Cloud Logo Tees auf einer schwarzen Motorhaube" },
           ].map((img) => (
             <div key={img.src} className="relative aspect-[3/4] w-[78vw] shrink-0 snap-start overflow-hidden rounded-[3px] bg-paper md:w-auto">
               <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 31vw, 78vw" className="object-cover" />

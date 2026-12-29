@@ -37,10 +37,10 @@ export default async function CollectionsPage() {
 
         <div className="wrap mt-20 grid gap-3 md:grid-cols-12 md:gap-5">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] md:col-span-5">
-            <Image src="/images/night-duo.jpg" alt="Nachtaufnahme: zwei Personen mit YMC Tees in White und Sky Blue" fill sizes="(min-width:768px) 40vw, 92vw" className="object-cover" />
+            <Image src="/images/night-sky.jpg" alt="Das Sky Blue Tee wird nachts vor einer Hauswand hochgehalten" fill sizes="(min-width:768px) 40vw, 92vw" className="object-cover" />
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] md:col-span-7 md:aspect-auto">
-            <Image src="/images/hero-bmw-wide.jpg" alt="Zwei Models mit YMC Tees vor einem schwarzen BMW" fill sizes="(min-width:768px) 56vw, 92vw" className="object-cover" />
+            <Image src="/images/flat-white.jpg" alt="Nahaufnahme des weißen Cloud Logo Tees auf einer schwarzen Motorhaube" fill sizes="(min-width:768px) 56vw, 92vw" className="object-cover" />
           </div>
         </div>
         <div className="wrap mt-10 flex justify-center">

@@ -16,7 +16,7 @@ export default function AboutPage() {
       </div>
       <section className="wrap mt-10 grid gap-10 md:grid-cols-2 md:gap-16">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[3px]">
-          <Image src="/images/model-sky-gate.jpg" alt="Model im YMC Cloud Logo Tee in Sky Blue" fill sizes="(min-width:768px) 45vw, 92vw" className="object-cover" priority />
+          <Image src="/images/hood-both.jpg" alt="Sky Blue und White Tee auf der Motorhaube eines schwarzen BMW" fill sizes="(min-width:768px) 45vw, 92vw" className="object-cover" priority />
         </div>
         <div className="self-center">
           <h2 className="display-sm text-[clamp(1.8rem,4vw,2.8rem)]">Young Money Chaser</h2>

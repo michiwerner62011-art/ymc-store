@@ -5,6 +5,18 @@ import { productPath } from "./urls";
 
 type Row = { id: number; slug: string; data: string; active: number; sort: number; created_at: string };
 
+// Bereits gespeicherte Varianten können noch auf aus dem Shop entfernte Fotos zeigen.
+const retiredPhotos = new Set([
+  "/images/bmw-black-worn.jpg",
+  "/images/hero-bmw-tall.jpg",
+  "/images/hero-bmw-wide.jpg",
+  "/images/model-sky-gate.jpg",
+  "/images/model-sky-fence.jpg",
+  "/images/night-black.jpg",
+  "/images/night-duo.jpg",
+  "/images/night-white.jpg",
+]);
+
 function toProduct(r: Row): Product {
   const d = JSON.parse(r.data);
   return {
@@ -19,7 +31,10 @@ function toProduct(r: Row): Product {
     sizes: d.sizes ?? [],
     sizesConfirmed: !!d.sizesConfirmed,
     details: d.details ?? [],
-    colorways: d.colorways ?? [],
+    colorways: ((d.colorways ?? []) as Product["colorways"]).map((color) => ({
+      ...color,
+      images: color.images.filter(({ src }) => !retiredPhotos.has(src.split(/[?#]/, 1)[0])),
+    })),
     printImage: d.printImage ?? null,
     pendingInfo: d.pendingInfo ?? [],
   };

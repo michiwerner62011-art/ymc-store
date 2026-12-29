@@ -105,7 +105,7 @@ export function ProductGallery({ images, label }: { images: ProductImage[]; labe
         )}
       </div>
 
-      <div className="mt-3 hidden gap-2 md:flex" role="tablist" aria-label="Bild wählen">
+      {images.length > 1 && <div className="mt-3 hidden gap-2 md:flex" role="tablist" aria-label="Bild wählen">
         {images.map((img, i) => (
           <button
             key={img.src + i}
@@ -119,9 +119,9 @@ export function ProductGallery({ images, label }: { images: ProductImage[]; labe
             <Image src={img.src} alt="" fill sizes="76px" className={isStudio(img.src) ? "object-contain" : "object-cover"} />
           </button>
         ))}
-      </div>
+      </div>}
       {isStudio(images[active]?.src ?? "") && (
-        <p className="hint mt-3">Digitale Produktabbildung mit dem Originalprint. Echte Fotos findest du in den weiteren Bildern.</p>
+        <p className="hint mt-3">Digitale Produktabbildung. Druckgröße und Farbton können leicht abweichen.</p>
       )}
 
       {zoom !== null && <Lightbox images={images} start={zoom} onClose={() => setZoom(null)} />}
