@@ -34,9 +34,7 @@ export const SEED_PRODUCTS: Omit<Product, "id" | "createdAt">[] = [
         images: [
           { src: "/images/product-sky.jpg", alt: "Cloud Logo Tee in Sky Blue, Frontansicht mit YMC Cloud Print" },
           { src: "/images/flat-sky.jpg", alt: "Cloud Logo Tee in Sky Blue, flach liegend auf einer schwarzen Motorhaube" },
-          { src: "/images/model-sky-gate.jpg", alt: "Model trägt das Cloud Logo Tee in Sky Blue vor einem Tor" },
           { src: "/images/night-sky.jpg", alt: "Cloud Logo Tee in Sky Blue, nachts hochgehalten" },
-          { src: "/images/model-sky-fence.jpg", alt: "Model im Cloud Logo Tee in Sky Blue vor einem Wellblechzaun" },
           { src: "/images/hood-both.jpg", alt: "Sky Blue und White nebeneinander auf einer Motorhaube" },
         ],
       },
@@ -48,9 +46,7 @@ export const SEED_PRODUCTS: Omit<Product, "id" | "createdAt">[] = [
         images: [
           { src: "/images/product-white.jpg", alt: "Cloud Logo Tee in White, Frontansicht mit YMC Cloud Print" },
           { src: "/images/flat-white.jpg", alt: "Cloud Logo Tee in White, flach liegend auf einer schwarzen Motorhaube" },
-          { src: "/images/night-white.jpg", alt: "Cloud Logo Tee in White, nachts hochgehalten" },
           { src: "/images/hood-both.jpg", alt: "White und Sky Blue nebeneinander auf einer Motorhaube" },
-          { src: "/images/hero-bmw-tall.jpg", alt: "Cloud Logo Tee in White auf der Motorhaube, links und rechts zwei Models" },
         ],
       },
       {
@@ -60,9 +56,6 @@ export const SEED_PRODUCTS: Omit<Product, "id" | "createdAt">[] = [
         active: true,
         images: [
           { src: "/images/product-black.jpg", alt: "Cloud Logo Tee in Black, Frontansicht mit YMC Cloud Print" },
-          { src: "/images/bmw-black-worn.jpg", alt: "Cloud Logo Tee in Black, getragen vor einer Hauswand" },
-          { src: "/images/night-black.jpg", alt: "Model mit Sturmhaube trägt das Cloud Logo Tee in Black" },
-          { src: "/images/hero-bmw-tall.jpg", alt: "Black, White und Sky Blue zusammen vor einem schwarzen Auto" },
         ],
       },
     ],
