@@ -36,6 +36,8 @@ export const SHOP = {
   comingSoonColorways: ["sky", "black"] as string[],
   /** Release-Countdown auf der Startseite (deutsche Zeit, Winterzeit = +01:00). */
   releaseAt: "2026-12-31T23:59:00+01:00",
+  /** Verkaufsstart: vorher ist nichts kaufbar. (Nur für Tests per Umgebungsvariable änderbar.) */
+  saleStartsAt: process.env.NEXT_PUBLIC_SALE_STARTS_AT || "2026-12-31T23:59:00+01:00",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://youngmoneychaser.com").replace(/\/$/, ""),
 } as const;
 
@@ -54,11 +56,26 @@ export function formatPrice(cents: number): string {
   return new Intl.NumberFormat(SHOP.locale, { style: "currency", currency: SHOP.currency }).format(cents / 100);
 }
 
-export function isComingSoon(colorwayKey: string): boolean {
+/** Hat der Verkauf (Drop) schon begonnen? */
+export function saleStarted(): boolean {
+  return Date.now() >= new Date(SHOP.saleStartsAt).getTime();
+}
+
+/** Bleibt auch nach dem Drop gesperrt (z. B. Black und Sky Blue). */
+export function isHeldBack(colorwayKey: string): boolean {
   return SHOP.comingSoonColorways.includes(colorwayKey);
+}
+
+/** Aktuell nicht kaufbar: entweder zurückgehalten oder der Drop ist noch nicht gestartet. */
+export function isComingSoon(colorwayKey: string): boolean {
+  return isHeldBack(colorwayKey) || !saleStarted();
+}
+
+export function soonLabel(colorwayKey: string): string {
+  return isHeldBack(colorwayKey) ? "Coming soon" : "Drop 31.12. · 23:59 Uhr";
 }
 
 /** Kaufbare Colorways zuerst, „Coming soon“ ans Ende. */
 export function availableFirst<T extends { c: { key: string } }>(cards: T[]): T[] {
-  return [...cards].sort((a, b) => Number(isComingSoon(a.c.key)) - Number(isComingSoon(b.c.key)));
+  return [...cards].sort((a, b) => Number(isHeldBack(a.c.key)) - Number(isHeldBack(b.c.key)));
 }

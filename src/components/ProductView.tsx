@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/types";
-import { SHOP, formatPrice, isComingSoon } from "@/lib/shop-config";
+import { SHOP, formatPrice, isComingSoon, isHeldBack, saleStarted, soonLabel } from "@/lib/shop-config";
 import { productPath } from "@/lib/urls";
 import { useCart } from "./CartProvider";
 import { MinusIcon, PlusIcon } from "./Icons";
@@ -22,6 +22,16 @@ export function ProductView({ product, initialColor }: { product: Product; initi
 
   const cw = product.colorways.find((c) => c.key === colorKey) ?? product.colorways[0];
   const soon = isComingSoon(cw.key);
+
+  // Offene Seite schaltet pünktlich zum Drop auf kaufbar um
+  const [, refresh] = useState(0);
+  useEffect(() => {
+    if (saleStarted()) return;
+    const wait = new Date(SHOP.saleStartsAt).getTime() - Date.now();
+    if (wait > 2_000_000_000) return;
+    const t = setTimeout(() => refresh((n) => n + 1), wait + 250);
+    return () => clearTimeout(t);
+  }, []);
 
   // Jede Colorway hat ihre eigene URL (StockX-Schema) – beim Wechsel ohne Neuladen aktualisieren
   const first = useRef(true);
@@ -80,7 +90,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
         <h1 className="display mt-1 text-[clamp(2.2rem,5vw,3.6rem)]">
           {product.name} <span className="block text-[0.55em] text-slate">{cw.name}</span>
         </h1>
-        {soon && <p className="soon-badge mt-4">Coming soon</p>}
+        {soon && <p className="soon-badge mt-4">{soonLabel(cw.key)}</p>}
         <p className="mt-4 text-2xl font-semibold tabular-nums">{formatPrice(product.priceCents)}</p>
         <p className="hint">{SHOP.taxNote}</p>
         {product.description && <p className="mt-6 max-w-[52ch] text-ink/80">{product.description}</p>}
@@ -101,7 +111,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
               >
                 <span className="h-8 w-8 rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28)]" style={{ background: c.hex }} />
                 {c.name}
-                {isComingSoon(c.key) && <span className="text-xs font-semibold text-sky">Soon</span>}
+                {isHeldBack(c.key) && <span className="text-xs font-semibold text-sky">Soon</span>}
               </button>
             ))}
           </div>
@@ -173,9 +183,11 @@ export function ProductView({ product, initialColor }: { product: Product; initi
         {soon ? (
           <div className="mt-8">
             <button type="button" className="btn btn-primary w-full" disabled aria-disabled="true">
-              Coming soon
+              {soonLabel(cw.key)}
             </button>
-            <p className="hint mt-2">{cw.name} gibt es noch nicht zu kaufen. White ist bereits erhältlich.</p>
+            <p className="hint mt-2">{isHeldBack(cw.key)
+                ? `${cw.name} gibt es noch nicht zu kaufen.`
+                : `${cw.name} kannst du ab dem 31.12. um 23:59 Uhr kaufen.`}</p>
           </div>
         ) : (
           <div className="mt-8 grid gap-2.5 sm:grid-cols-2">

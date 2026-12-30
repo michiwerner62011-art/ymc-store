@@ -4,7 +4,7 @@ import { listProducts } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { Sparkle } from "@/components/Sparkle";
 import { Countdown } from "@/components/Countdown";
-import { availableFirst, formatPrice, SHOP } from "@/lib/shop-config";
+import { availableFirst, formatPrice, saleStarted, SHOP } from "@/lib/shop-config";
 
 export const dynamic = "force-dynamic";
 
@@ -76,7 +76,7 @@ export default async function HomePage() {
             <h2 id="featured-title" className="display flex items-center gap-3 text-[clamp(2.4rem,6vw,4.4rem)]">
               Cloud Logo Tee <Sparkle size={20} />
             </h2>
-            <p className="mt-3 text-slate">Ein Print, drei Colorways. White ist erhältlich. Black und Sky Blue kommen bald.</p>
+            <p className="mt-3 text-slate">Ein Print, drei Colorways. {saleStarted() ? "White ist erhältlich." : "White droppt am 31.12. um 23:59 Uhr."} Black und Sky Blue kommen bald.</p>
           </div>
           <Link href="/shop" className="link font-semibold">
             Alle Produkte
