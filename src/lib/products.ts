@@ -1,4 +1,5 @@
 import "server-only";
+import { SHOP } from "./shop-config";
 import { query, queryOne, now } from "./db";
 import type { Product } from "./types";
 import { productPath } from "./urls";
@@ -27,7 +28,8 @@ function toProduct(r: Row): Product {
     createdAt: r.created_at,
     name: d.name,
     description: d.description ?? "",
-    priceCents: d.priceCents,
+    // Bestandsdaten auf den neuen Tee-Preis umstellen, spätere Admin-Preise respektieren.
+    priceCents: r.slug === "cloud-logo-tee" && !d.priceRevision ? SHOP.cloudTeePriceCents : d.priceCents,
     sizes: d.sizes ?? [],
     sizesConfirmed: !!d.sizesConfirmed,
     details: d.details ?? [],
@@ -64,7 +66,8 @@ export async function getProductById(id: number): Promise<Product | null> {
 export type ProductInput = Omit<Product, "id" | "createdAt">;
 
 export async function saveProduct(input: ProductInput, id?: number): Promise<Product> {
-  const { slug, active, sort, ...data } = input;
+  const { slug, active, sort, ...fields } = input;
+  const data = { ...fields, priceRevision: 1 };
   if (id) {
     await query("UPDATE products SET slug = $1, data = $2, active = $3, sort = $4 WHERE id = $5", [slug, JSON.stringify(data), active ? 1 : 0, sort, id]);
     return (await getProductById(id))!;
