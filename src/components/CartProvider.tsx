@@ -42,7 +42,12 @@ function sanitize(raw: unknown): CartLine[] {
         typeof l.unitPriceCents === "number" &&
         !isComingSoon(l.colorway),
     )
-    .map((l) => ({ ...l, qty: Math.min(Math.max(1, Math.round(l.qty)), SHOP.maxQtyPerLine) }));
+    .map((l) => ({
+      ...l,
+      unitPriceCents: l.slug === "cloud-logo-tee" && l.unitPriceCents === 2500 && !("priceRevision" in l)
+        ? SHOP.cloudTeePriceCents : l.unitPriceCents,
+      qty: Math.min(Math.max(1, Math.round(l.qty)), SHOP.maxQtyPerLine),
+    }));
 }
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
@@ -74,7 +79,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!ready) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lines.map((line) => ({ ...line, priceRevision: 1 }))));
     } catch {}
   }, [lines, ready]);
 
