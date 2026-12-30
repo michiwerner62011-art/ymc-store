@@ -96,7 +96,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
                 type="button"
                 role="radio"
                 aria-checked={c.key === cw.key}
-                onClick={() => setColorKey(c.key)}
+                onClick={() => { setColorKey(c.key); setSizeError(false); }}
                 className="flex min-h-12 items-center gap-2.5 rounded-full border-[1.5px] border-line bg-white py-1.5 pl-1.5 pr-4 font-semibold [font-stretch:106%] hover:border-ink aria-checked:border-ink aria-checked:shadow-[inset_0_0_0_1px_#000]"
               >
                 <span className="h-8 w-8 rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28)]" style={{ background: c.hex }} />
@@ -175,7 +175,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
             <button type="button" className="btn btn-primary w-full" disabled aria-disabled="true">
               Coming soon
             </button>
-            <p className="hint mt-2">{cw.name} gibt es noch nicht zu kaufen. White und Black sind schon verfügbar.</p>
+            <p className="hint mt-2">{cw.name} gibt es noch nicht zu kaufen. White ist bereits erhältlich.</p>
           </div>
         ) : (
           <div className="mt-8 grid gap-2.5 sm:grid-cols-2">

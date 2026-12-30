@@ -4,12 +4,13 @@ import { listProducts } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { Sparkle } from "@/components/Sparkle";
 import { Countdown } from "@/components/Countdown";
-import { availableFirst } from "@/lib/shop-config";
+import { availableFirst, formatPrice, SHOP } from "@/lib/shop-config";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const products = await listProducts();
+  const tee = products.find((p) => p.slug === "cloud-logo-tee");
   const cards = availableFirst(products.flatMap((p) => p.colorways.map((c) => ({ p, c }))));
 
   return (
@@ -58,7 +59,7 @@ export default async function HomePage() {
         <div className="marquee-track flex w-max gap-10 whitespace-nowrap font-[family-name:var(--font-graffiti)] text-2xl text-sky">
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex items-center gap-10">
-              {["Young Money Chaser", "Built for those who chase more", "Cloud Logo Tee", "25 €", "White · Black", "Sky Blue – Coming soon"].map((t) => (
+              {["Young Money Chaser", "Built for those who chase more", "Cloud Logo Tee", formatPrice(tee?.priceCents ?? SHOP.cloudTeePriceCents), "White", "Black & Sky Blue – Coming soon"].map((t) => (
                 <span key={t + k} className="flex items-center gap-10">
                   {t} <Sparkle size={14} />
                 </span>
@@ -75,7 +76,7 @@ export default async function HomePage() {
             <h2 id="featured-title" className="display flex items-center gap-3 text-[clamp(2.4rem,6vw,4.4rem)]">
               Cloud Logo Tee <Sparkle size={20} />
             </h2>
-            <p className="mt-3 text-slate">Ein Print, drei Colorways. White und Black jetzt, Sky Blue kommt bald.</p>
+            <p className="mt-3 text-slate">Ein Print, drei Colorways. White ist erhältlich. Black und Sky Blue kommen bald.</p>
           </div>
           <Link href="/shop" className="link font-semibold">
             Alle Produkte

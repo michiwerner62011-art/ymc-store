@@ -47,7 +47,7 @@ export default async function ProductPage({ params }: Props) {
       lowPrice: (product.priceCents / 100).toFixed(2),
       highPrice: (product.priceCents / 100).toFixed(2),
       offerCount: product.sizes.length,
-      availability: isComingSoon(cw.key) ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
+      availability: isComingSoon(cw.key) ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
       url: `${SHOP.siteUrl}${productPath(product.slug, cw.name)}`,
     },
   };
