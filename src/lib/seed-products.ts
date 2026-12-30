@@ -1,3 +1,4 @@
+import { SHOP } from "./shop-config";
 import type { Product } from "./types";
 
 /**
@@ -11,7 +12,7 @@ export const SEED_PRODUCTS: Omit<Product, "id" | "createdAt">[] = [
     name: "Cloud Logo Tee",
     description:
       "Das YMC-Logo als Wolken-Graffiti, groß auf der Brust gedruckt. Die Rückseite bleibt bewusst clean.",
-    priceCents: 2500,
+    priceCents: SHOP.cloudTeePriceCents,
     sizes: ["S", "M", "L", "XL"],
     sizesConfirmed: false,
     details: ["Baumwoll-T-Shirt im Streetwear-Schnitt", "Frontprint: YMC Cloud Graffiti", "Rückseite ohne Print", "Grammatur und Pflegehinweise werden ergänzt"],
