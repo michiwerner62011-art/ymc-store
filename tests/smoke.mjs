@@ -13,9 +13,9 @@ for (const [path, expected] of checks) {
   console.log(`${ok ? "PASS" : "FAIL"}  ${path}  ${res.status}${ok ? "" : ` (erwartet ${expected})`}`);
 }
 const html = await (await fetch(base + "/ymc-cloud-logo-tee-sky-blue")).text();
-const priceOk = html.includes("25,00");
+const priceOk = html.includes("24,99");
 if (!priceOk) failed++;
-console.log(`${priceOk ? "PASS" : "FAIL"}  Preis 25,00 € auf der Produktseite`);
+console.log(`${priceOk ? "PASS" : "FAIL"}  Preis 24,99 € auf der Produktseite`);
 const bad = await fetch(base + "/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
 const badOk = bad.status === 400;
 if (!badOk) failed++;
