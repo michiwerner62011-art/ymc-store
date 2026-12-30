@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   title: { default: "YMC – Young Money Chaser | Official Store", template: "%s | YMC – Young Money Chaser" },
   applicationName: "YMC – Young Money Chaser",
   alternates: { canonical: "/" },
-  description: "YMC – Young Money Chaser. Built for those who chase more. Cloud Logo Tees in Sky Blue, White und Black für 25 €.",
+  description: "YMC – Young Money Chaser. Built for those who chase more. Cloud Logo Tees in Sky Blue, White und Black.",
   openGraph: {
     type: "website",
     siteName: "YMC – Young Money Chaser",
