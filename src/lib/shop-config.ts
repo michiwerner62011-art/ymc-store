@@ -6,6 +6,7 @@ export const SHOP = {
   name: "YMC",
   fullName: "YMC – Young Money Chaser",
   currency: "EUR",
+  cloudTeePriceCents: 2499,
   locale: "de-DE",
   // TODO: Preisangabe prüfen. Kleinunternehmer (§ 19 UStG) schreiben stattdessen
   // „Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“
@@ -32,7 +33,7 @@ export const SHOP = {
   tiktokUrl: process.env.NEXT_PUBLIC_TIKTOK_URL || "https://www.tiktok.com/@ymcclothing",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   /** Colorways, die angezeigt, aber noch nicht verkauft werden (Schlüssel aus dem Admin, z. B. "sky"). */
-  comingSoonColorways: ["sky"] as string[],
+  comingSoonColorways: ["sky", "black"] as string[],
   /** Release-Countdown auf der Startseite (deutsche Zeit, Winterzeit = +01:00). */
   releaseAt: "2026-12-31T23:59:00+01:00",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://youngmoneychaser.com").replace(/\/$/, ""),
